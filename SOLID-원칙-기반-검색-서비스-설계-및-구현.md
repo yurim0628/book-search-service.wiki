@@ -1,4 +1,4 @@
-## 1. 전략 패턴 적용을 통한 개방-폐쇄 원칙(Open-Closed Principle, OCP) 준수
+## 1️⃣ 전략 패턴 적용을 통한 개방-폐쇄 원칙(Open-Closed Principle, OCP) 준수
 
 `OperatorSearchUseCase`를 공통 인터페이스로 정의하고,
 `OrSearchUseCase`, `NotSearchUseCase` 등 연산자에 따른 검색 동작을 각각의 구현체로 분리하여
@@ -13,7 +13,7 @@
 
 결과적으로, 기능 확장 시 코드의 **변경 범위를 최소화**하고 기존 기능에 대한 **안정성을 유지**한 채 새로운 요구사항에 대응할 수 있는 구조를 갖추게 됐습니다.
  
-## 2. 유스케이스 분리를 통한 단일 책임 원칙 (Single Responsibility Principle, SRP) 준수
+## 2️⃣ 유스케이스 분리를 통한 단일 책임 원칙 (Single Responsibility Principle, SRP) 준수
 
 `SearchService` 하나에 모든 도서 관련 기능을 포함시키는 대신,
 `KeywordSearchUseCase`(키워드 기반 단순 검색), `OperatorSearchUseCase`(연산자 기반 복합 검색) 등과 같이 유스케이스 단위의 서비스로 구성했습니다.
@@ -30,7 +30,7 @@
 비즈니스 요구사항에 따라 여러 유스케이스를 유연하게 연결하되,
 각 유스케이스는 여전히 독립적으로 유지되어 결합도는 낮추고 재사용성을 높일 수 있었습니다.
 
-## 3. 의존성 역전 원칙 (Dependency Inversion Principle, DIP) 적용을 통한 외부 계층의 의존성 최소화
+## 3️⃣ 의존성 역전 원칙 (Dependency Inversion Principle, DIP) 적용을 통한 외부 계층의 의존성 최소화
 
 의존성을 역전시켜 상위 수준의 정책이 하위 수준의 구현으로부터 독립성을 유지하도록 보장하고, 이를 통해 **기술적 세부사항의 변경이나 구현 방식에 영향을 받지 않고, 도메인이 오롯이 핵심 비즈니스 문제에만 집중할 수
 있는 구조**를 만들었습니다.
@@ -41,7 +41,7 @@
 내부의 비즈니스 로직은 전혀 영향을 받지 않게 됩니다.
 
 
-## 4. 포트 인터페이스 분리를 통한 인터페이스 분리 원칙 (Interface Segregation Principle, ISP) 준수
+## 4️⃣ 포트 인터페이스 분리를 통한 인터페이스 분리 원칙 (Interface Segregation Principle, ISP) 준수
 
 `PopularKeywordPort` 하나에 모든 데이터 접근 기능을 정의하는 대신,
 `LoadPopularKeywordPort`,`UpdatePopularKeywordPort` 와 같은 세부 포트 인터페이스로 분리했습니다.
