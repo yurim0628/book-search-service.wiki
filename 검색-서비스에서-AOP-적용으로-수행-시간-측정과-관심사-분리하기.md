@@ -43,17 +43,14 @@ public class SearchExecutionTimeAspect {
 
     @Around("execution(* org.example.booksearchservice.search.application.service.SearchService.*(..))")
     public Object recordExecutionTime(ProceedingJoinPoint joinPoint) throws Throwable {
-        // 메서드 시작 전 로그
         log.info("[SearchExecution] {} started", joinPoint.getSignature());
 
         long start = System.currentTimeMillis();
         Object result = joinPoint.proceed();
         long executionTime = System.currentTimeMillis() - start;
 
-        // 메서드 종료 후 로그
         log.info("[SearchExecution] {} finished in {} ms", joinPoint.getSignature(), executionTime);
 
-        // 수행 시간 메타데이터 포함
         if (result instanceof SearchResponse response) {
             return SearchResponse.of(
                 response.searchQuery(),
