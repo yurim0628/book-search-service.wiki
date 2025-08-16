@@ -47,7 +47,9 @@ public class SearchExecutionTimeAspect {
 
         long start = System.currentTimeMillis();
         Object result = joinPoint.proceed();
-        long executionTime = System.currentTimeMillis() - start;
+        
+        long end = System.currentTimeMillis();
+        long executionTime = end - start;
 
         log.info("[SearchExecution] {} finished in {} ms", joinPoint.getSignature(), executionTime);
 
