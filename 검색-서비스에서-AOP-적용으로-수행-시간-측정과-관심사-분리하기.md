@@ -43,7 +43,7 @@ public class SearchExecutionTimeAspect {
 
     @Around("execution(* org.example.booksearchservice.search.application.service.SearchService.*(..))")
     public Object recordExecutionTime(ProceedingJoinPoint joinPoint) throws Throwable {
-        log.info("[SearchExecution] {} started", joinPoint.getSignature());
+        log.info("[SearchExecution] {} started", joinPoint.getSignature().getName());
 
         long start = System.currentTimeMillis();
         Object result = joinPoint.proceed();
@@ -51,7 +51,7 @@ public class SearchExecutionTimeAspect {
         long end = System.currentTimeMillis();
         long executionTime = end - start;
 
-        log.info("[SearchExecution] {} finished in {} ms", joinPoint.getSignature(), executionTime);
+        log.info("[SearchExecution] {} finished in {} ms", joinPoint.getSignature().getName(), executionTime);
 
         if (result instanceof SearchResponse response) {
             return SearchResponse.of(
